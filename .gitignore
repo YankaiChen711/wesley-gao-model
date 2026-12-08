@@ -1,0 +1,12 @@
+/output/
+/data/*
+!/data/README.md
+!/data/funds/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pkl
+*.zip
+*.7z
