@@ -49,6 +49,28 @@ python -X utf8 src/top2_risk_attribution.py --repaired data/v12_repaired/sh/mont
 python -X utf8 src/top2_factor_materials.py --repaired-monthly data/v12_repaired/sh/monthly.csv --output output/factor_materials_repaired
 ```
 
+## 深市跨市场验证
+
+深市验证沿用沪市每年选定的两项候选因子，在深市主板股票池内重新计算四项因子的百分位，并与同市场的低 PB、小市值固定排名策略比较。回测覆盖 2020-03-02 至 2025-12-31，共 1,419 个交易日、70 次月度调仓。
+
+| 序列 | 期末净值 | 年化收益 | 最大回撤 |
+| --- | ---: | ---: | ---: |
+| 深市百分位 Top2 | 4.3459 | 29.81% | 28.34% |
+| 深市课程基准 | 2.8882 | 20.73% | 43.54% |
+| 沪深 300 价格指数 | 1.1666 | 2.77% | 45.60% |
+
+[深市绩效表](results/cross_market/深市回测绩效.csv) · [分年收益](results/cross_market/深市分年收益.csv) · [净值与回撤图](results/cross_market/深市净值与回撤对照.png)
+
+将[深市数据](data/README.md#深市跨市场验证数据)放到 `data/sz_validation/`，在仓库根目录运行下列命令。程序在读取行情前校验 5 个输入文件的 SHA-256，使用仓库内的沪市年度因子名单、执行配置和经公告核实的深市摘牌日期。输出写入 `output/sz_validation/`。
+
+```powershell
+python -X utf8 src/run_sz_pct20_validation.py
+```
+
+数据保存在其他目录时，运行 `python -X utf8 src/run_sz_pct20_validation.py --data "你的深市数据目录"`。
+
+从原始行情重算后，两套策略的成交明细、逐日净值、分年收益和报告绩效与交付结果一致。部分中间因子分数和覆盖率与历史评分缓存存在差异，逐月持仓的股票名单和排名一致。
+
 ## 对账口径
 
 | 区间 | Top2 扣交易费后年化 | 固定排名扣交易费后年化 |

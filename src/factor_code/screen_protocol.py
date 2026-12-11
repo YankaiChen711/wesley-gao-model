@@ -50,12 +50,12 @@ def opening_labels(daily, pool):
     return pd.Series(prices[1] / prices[0] - 1, index=pool.index, name='future_return')
 
 
-def factor_inputs(daily, calendar, last_signal):
+def factor_inputs(daily, calendar, last_signal, prefixes=MAIN_PREFIXES):
     dates = daily.index.get_level_values('date')
     codes = daily.index.get_level_values('code')
-    data = daily.loc[(dates <= last_signal) & codes.str.startswith(MAIN_PREFIXES), INPUT_FIELDS].sort_index().copy()
+    data = daily.loc[(dates <= last_signal) & codes.str.startswith(prefixes), INPUT_FIELDS].sort_index().copy()
     if data.empty:
-        raise ValueError('没有指定区间的沪市主板日行情')
+        raise ValueError('没有指定区间和证券代码前缀的日行情')
     keys = data.index.to_frame(index=False)
     positions = calendar.get_indexer(keys.date)
     if (positions < 0).any():
